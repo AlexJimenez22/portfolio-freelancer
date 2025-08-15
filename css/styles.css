@@ -1,0 +1,333 @@
+:root{
+    --blanco: #ffffff; /*Forma de declarar variables con colores*/
+    --obscuro: #212121; /*Forma de declarar variables con colores*/
+    --primario: #FFC107; /*Forma de declarar variables con colores*/
+    --secundario: #0097A7; /*Forma de declarar variables con colores*/
+    --gris: #757575; /*Forma de declarar variables con colores*/
+    /*--fuente-principal: 3.8rem;*/
+    --grisClaro: #DFE9F3;
+}
+
+/* Globales */
+
+html{
+    font-size: 62.5%; /*Configuracion estantar del display*/
+    box-sizing: border-box; /*Soluciona el box model*/
+    scroll-snap-type: y mandatory; /* Indice que el scroll es hacia abajo si se quisiera hacia los lados en vez de y seria x */
+
+}
+
+/* scroll-snap */
+
+.servicios,
+.navegacion-principal,
+.formulario{
+    scroll-snap-align: center;
+    scroll-snap-stop: always; /* Hace que se detenga  */
+}
+
+/*Soluciona el box model*/
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body{
+    font-size: 16px; /* 1rem = 10px */
+    font-family: "Krub", sans-serif; /*Asignar el tipo de fuente a la pantalla*/
+    /* Asigna un degradado */
+    background-image: linear-gradient(to top, var(--grisClaro) 0%, var(--blanco) 100%);
+    /* background-image: linear-gradient(direccion del degradado, color porcentaje del color, color al cual va a llegar porcentaje del color); */
+}
+
+h1{
+    font-size: 3.8rem;
+}
+
+h2{
+    font-size: 2.8rem;
+}
+
+h3{
+    font-size: 1.8rem;
+}
+
+h1, h2, h3{
+    text-align: center;
+}
+
+/*El max-width hace que abarque el 100% del ancho si estan disponibles, eso lo hace mas flexible
+con el width convencional ya tienes un espacio que puede ser 1200 px pero con el max-width puedes
+tener valores anteriores y ajustar bien el texto y se vea fluido*/
+
+.contenedor{
+    max-width: 120rem; /*Asiga un ancho al contenedor del nageador de 1200 pixeles*/
+    margin: 0 auto; /*Agrega un margen de top = 0, right = auto, bottom = 0, left = auto*/
+    /*Otras maneras de poner el margin son
+    margin: 0, auto, 0, auto;
+    O asignar cada valor en una linea diferente*/
+}
+
+.boton{
+    background-color: var(--secundario);
+    color: var(--blanco);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 1rem 3rem;
+    margin-top: 1rem;
+    border-radius: .5rem;
+    width: 90%;
+    text-align: center;
+    border: none;
+}
+
+.boton:hover{
+    cursor: pointer;
+
+}
+
+.sombra{
+    -webkit-box-shadow: 0px 0px 8px 1px rgba(0,0,0,0.32);
+    -moz-box-shadow: 0px 0px 8px 1px rgba(0,0,0,0.32);
+    box-shadow: 0px 0px 8px 1px rgba(0,0,0,0.32);
+    background-color: var(--blanco);
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+/* Tipografia */
+
+.titulo span{
+    font-size: 2rem; /*Tamaño de la fuente en 20 pixeles*/
+}
+
+/* Utilidades */
+
+.w-sm-100{
+    width: 100%;
+}
+
+.flex{
+    display: flex;
+
+}
+
+.alinear-derecha{
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .boton{
+        width: auto;
+    }
+}
+
+/* Lo que hace es que el alinear-derecha hace que mande el boton del lado derecho pero como el 
+boton esta ocupando el 100% del ancho por eso no lo 
+aplica entonces cuando se cumple la condicion vuelve el boton al tamaño natural y 
+ahora si lo puede mover a la derecha*/
+
+@media (min-width: 768px) {  
+    .boton{
+        width: auto; /* Vuelve el boton a su tamaño original */
+    }
+}
+
+/* Navegacion principal */
+
+.nav-bg{
+    background-color: var(--secundario); /*Forma de implementar las variables de los colores*/
+}
+
+.navegacion-principal{
+    display: flex; /*Desbloquea las configuraciones para poner utilizar flexbox*/
+    flex-direction: column;
+}
+
+/*Lo que hace este media querie es que inicia teniendo un flex-direction: column; pero cuando
+la pantalla llega a los 768px se pone en row*/
+
+@media (min-width: 768px) {
+    .navegacion-principal{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.navegacion-principal a {
+    display: block; /*Toma todo el espacio del contenedor*/
+    text-align: center; /*Centra el texto del contenedor*/ 
+    color: var(--blanco);
+    text-decoration: none; /*Quita la linea de abajo de los enlaces*/
+    font-size: 2rem;
+    font-weight: 700; /*Aplica negritas al texto*/
+    padding: 1rem; /*Asigna un padding de 10 pixeles a cada enlace*/
+}
+
+.navegacion-principal a:hover{
+    background-color: var(--primario);
+    color: var(--obscuro);
+    
+}
+
+/* Hero */
+
+.hero{
+    background-image: url(../img/hero.jpg); /*Agregando una imagen desde css, usandola para el fondo*/
+    background-repeat: no-repeat; /*Todas las imagenes se llegan a repetir para abarcar espacio pero con esta propiedad hacemos que no se repita y se distribuya*/
+    background-size: cover; /*Toma todo el ancho disponible*/
+    height: 410px;
+    position: relative; /*Position relativa para aplicar al elemento hijo el position absolute*/
+    margin-bottom: 2rem;
+
+}
+
+/*Para aplicar el position absolute a un elemento primero se le debe de aplicar un position relative al elemento padre*/
+
+.contenido-hero{
+    position: absolute;
+    background-color: rgba(0, 0 , 0, .7); /*Sintaxis antigua*/
+    background-color: rgb(0 0 0 / 70%);
+    height: 100%;
+    width: 100%;
+
+    display: flex; /*Display flex nos permite modificar o distribuir los elementos*/
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.contenido-hero h2,
+.contenido-hero p{
+    color: var(--blanco);
+}
+
+.contenido-hero .ubicacion{
+    display: flex;
+    align-items: flex-end;
+}
+
+/* Servicios */
+
+@media (min-width: 768px) {
+    .servicios{
+        display: grid; /* el display: grid; se usa para activar los metodos del grid, al igual que el display:flex; */
+        /* Formas de poner las columnas */
+        /* grid-template-columns: 330px 330px 330px; Define el tamaño de cada columna*/ 
+        /* grid-template-columns: 1fr 1fr 1fr; Define una fraccion del 100 para cada columna*/
+        /* grid: 200px 200px 200px / 300px 300px 300px; primero define las filas y despues del / las columnas*/
+        grid-template-columns: repeat(3, 1fr); /* le decimos primero las veces que se va a repetir o la cantidad de columnas y despues de la coma el tamaño */
+        column-gap: 1rem;
+    }   
+}
+
+.servicio{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.servicio h3{
+    color: var(--secundario);
+    font-weight: normal;
+}
+
+.servicio p{
+    line-height: 2; /* Aplica interlineado en el texto */
+    text-align: center;
+}
+
+.servicio .iconos{
+    background-color: var(--primario);
+    height: 15rem;
+    width: 15rem;
+    border-radius: 50%; /* Al poner el el valor en 50% se hace circular el contenedor */
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* Formulario */
+
+.error{
+    text-align: center;
+    background-color: rgb(185, 0, 0);
+    text-transform: uppercase;
+    color: var(--blanco);
+    padding: 1rem;
+}
+.correcto{
+    text-align: center;
+    background-color: rgb(0, 185, 0);
+    text-transform: uppercase;
+    color: var(--blanco);
+    padding: 1rem;
+
+}
+
+.formulario{
+    background-color: var(--gris);
+    width: min( 60rem, 100%); /* Toma el valor minimo entre 600px y el 100% del contenedor, esto ayuda a ajustar el tamaño del contenedor y ahora un media quiery*/
+    margin: 0 auto;
+    border-radius: 1rem;
+    padding: 2rem;
+
+}
+
+.formulario fieldset{
+    border: none;
+}
+
+.formulario legend{
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    color: var(--primario);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .contenedor-campos{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 1rem;
+    }
+
+    .campo:nth-child(3),
+    .campo:nth-child(4){
+        grid-column: 1 / 3;
+    }
+}
+
+.campo{
+    margin-bottom: 1rem;
+}
+
+.contenedor-campos label{
+    color: var(--blanco);
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 700;
+
+}
+
+.campo textarea{
+    height: 20rem;
+}
+
+.input-text{
+    border: none;
+    border-radius: .5rem;
+    padding: 1.5rem;
+    width: 100%;
+}
+
+/* Footer */
+.footer{
+    text-align: center;
+}
+
